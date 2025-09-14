@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Njord | IoT Security Researcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-terminal"></i>
+                <span>Njord</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Njord</span>
+                    <br>IoT & Embedded Security Researcher
+                </h1>
+                <p class="hero-description">
+                    Specializing in firmware reverse engineering, hardware security, and vulnerability research. 
+                    Breaking down embedded systems to understand their inner workings and identify security flaws.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-microchip"></i>
+                        View Research
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i>
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="window-controls">
+                            <span class="control red"></span>
+                            <span class="control yellow"></span>
+                            <span class="control green"></span>
+                        </div>
+                        <span class="window-title">firmware_analysis.sh</span>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-line">
+                            <span class="line-number">1</span>
+                            <span class="code-text">$ binwalk firmware.bin</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">2</span>
+                            <span class="code-text">DECIMAL       HEXADECIMAL     DESCRIPTION</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">3</span>
+                            <span class="code-text">150579        0x24C33         LZMA compressed data</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">4</span>
+                            <span class="code-text">828979        0xCA633         LZMA compressed data</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="line-number">5</span>
+                            <span class="code-text">2731172       0x29ACA4        ThreadX MIPS32_34Kx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        IoT/embedded security researcher specializing in reverse engineering, analysis, 
+                        and responsible disclosure. Recent work includes hands-on device tear-downs and firmware investigations.
+                    </p>
+                    <div class="skills">
+                        <div class="skill-category">
+                            <h3>Hardware & Firmware</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Firmware Reverse Engineering</span>
+                                <span class="skill-tag">Hardware Teardown</span>
+                                <span class="skill-tag">Flash Dumping</span>
+                                <span class="skill-tag">UART Analysis</span>
+                                <span class="skill-tag">ThreadX RTOS</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Tools & Technologies</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Ghidra</span>
+                                <span class="skill-tag">Binwalk</span>
+                                <span class="skill-tag">MIPS32 Assembly</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">XGECU T56</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Firmware Analyzed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">CVEs Reported</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Years Research</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Research Projects</h2>
+            <div class="projects-grid">
+                <a href="td-w8961n-research.html" class="project-card project-card-link">
+                    <div class="project-header">
+                        <i class="fas fa-microchip"></i>
+                        <h3>TP-Link TD-W8961N Analysis</h3>
+                    </div>
+                    <p>Complete firmware reverse engineering of TP-Link ADSL router, including ThreadX RTOS analysis and HTTP service vulnerability discovery.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">ThreadX RTOS</span>
+                        <span class="tech-tag">MIPS32</span>
+                        <span class="tech-tag">Ghidra</span>
+                        <span class="tech-tag">Binwalk</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link">
+                            <i class="fas fa-file-alt"></i>
+                            Research Paper
+                        </span>
+                        <span class="project-link">
+                            <i class="fas fa-download"></i>
+                            Tools
+                        </span>
+                    </div>
+                </a>
+
+                <a href="tapo-c210-analysis.html" class="project-card project-card-link">
+                    <div class="project-header">
+                        <i class="fas fa-video"></i>
+                        <h3>Tapo C210 Security Analysis</h3>
+                    </div>
+                    <p>Comprehensive security assessment of the TP-Link Tapo C210 IP camera, including firmware analysis, network security evaluation, and vulnerability research.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">IP Camera Security</span>
+                        <span class="tech-tag">Firmware Analysis</span>
+                        <span class="tech-tag">Network Security</span>
+                        <span class="tech-tag">IoT Vulnerabilities</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </span>
+                        <span class="project-link">
+                            <i class="fas fa-file-alt"></i>
+                            Research Paper
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Research Collaboration</h3>
+                    <p>Interested in IoT security research, firmware analysis, or vulnerability disclosure? Let's discuss potential collaborations and share knowledge about embedded security.</p>
+                    <div class="contact-methods">
+                        <a href="mailto:ronbublil143@gmail.com" class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            ronbublil143@gmail.com
+                        </a>
+                        <a href="https://github.com/RonBublil" class="contact-method">
+                            <i class="fab fa-github"></i>
+                            github.com/njord-research
+                        </a>
+                        <a href="https://www.linkedin.com/in/ron-bublil-265ba023a/" class="contact-method">
+                            <i class="fab fa-linkedin"></i>
+                            linkedin.com/in/njord-security
+                        </a>
+                        
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Njord - IoT Security Research. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

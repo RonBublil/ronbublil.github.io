@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TD‑W8961N — ThreadX Reverse‑Engineering | Security Researcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .blog-post {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 100%);
+        }
+        
+        .blog-post-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .blog-post-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .blog-post-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-post-excerpt {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+        
+        .blog-post-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 3rem;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .blog-post-content h2 {
+            color: #8a2be2;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            font-weight: 600;
+        }
+        
+        .blog-post-content h3 {
+            color: #e0e0e0;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            font-weight: 500;
+        }
+        
+        .blog-post-content p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-post-content ul, .blog-post-content ol {
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        
+        .blog-post-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-post-content code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #8a2be2;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        
+        .code-block pre {
+            color: #e0e0e0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .highlight-box {
+            background: rgba(138, 43, 226, 0.1);
+            border-left: 4px solid #8a2be2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .back-to-blog {
+            display: inline-flex;
+            align-items: center;
+            color: #8a2be2;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: #ff6b6b;
+        }
+        
+        .back-to-blog i {
+            margin-right: 8px;
+        }
+        
+        .blog-image {
+            width: 100%;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .blog-image-caption {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .tech-tag {
+            background: rgba(138, 43, 226, 0.2);
+            color: #8a2be2;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .details {
+            margin: 1rem 0;
+        }
+        
+        .details summary {
+            cursor: pointer;
+            color: #8a2be2;
+            font-weight: 500;
+            padding: 0.5rem 0;
+        }
+        
+        .details summary:hover {
+            color: #ff6b6b;
+        }
+        
+        .details pre {
+            margin-top: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        .download-link {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .download-link:hover {
+            color: #8a2be2;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security Researcher</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#blog" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post -->
+    <section class="blog-post">
+        <div class="blog-post-container">
+            <a href="index.html#blog" class="back-to-blog">
+                <i class="fas fa-arrow-left"></i>
+                Back to Blog
+            </a>
+            
+            <div class="blog-post-header">
+                <div class="blog-post-meta">
+                    <span><i class="fas fa-calendar"></i> December 2024</span>
+                    <span><i class="fas fa-clock"></i> 12 min read</span>
+                    <span><i class="fas fa-tag"></i> IoT Security Research</span>
+                </div>
+                <h1 class="blog-post-title">Inside a TP‑Link TD‑W8961N (ADSL) running <span class="gradient-text">ThreadX</span></h1>
+                <p class="blog-post-excerpt">
+                    Hands‑on notes from desoldering the flash → dumping the firmware → decompressing LZMA blobs → mapping the HTTP task → triaging a crash.
+                </p>
+                <div class="tech-tags">
+                    <span class="tech-tag">MIPS32 (Big‑Endian)</span>
+                    <span class="tech-tag">ThreadX RTOS</span>
+                    <span class="tech-tag">HTTPD crash</span>
+                    <span class="tech-tag">UART console</span>
+                </div>
+            </div>
+            
+            <div class="blog-post-content">
+                <h2>Overview</h2>
+                <p>
+                    I'm Njord, an IoT vulnerability researcher. This page documents my research on the TP‑Link TD‑W8961N ADSL router — from hardware identification to firmware reversing and an HTTP service crash that may be weaponized under specific conditions.
+                </p>
+                <img class="blog-image" src="assets/pcb.jpg" alt="Router PCB overview">
+                <p class="blog-image-caption">PCB overview of the TD‑W8961N unit used in this research.</p>
+                
+                <h2>Hardware</h2>
+                <p>Key components identified on the board:</p>
+                <ul>
+                    <li>MediaTek SoCs (MIPS32, BE)</li>
+                    <li>SPI NOR flash in an SOIC‑8 package storing the bootloader, OS, and config</li>
+                    <li>An unlabeled 4‑pin UART header that exposes a restricted vendor shell</li>
+                </ul>
+                
+                <h2>CPU</h2>
+                <img class="blog-image" src="assets/card.jpg" alt="MediaTek MT7592N">
+                <p class="blog-image-caption">MediaTek MT7592N — MIPS32 (Big‑Endian).</p>
+                
+                <img class="blog-image" src="assets/cpu.jpg" alt="MediaTek MT7560N companion">
+                <p class="blog-image-caption">Secondary MediaTek IC on the board.</p>
+                
+                <p>The main CPU is <strong>MediaTek MT7592N</strong>, a big‑endian MIPS32 part.</p>
+                
+                <h2>Memory Flash</h2>
+                <img class="blog-image" src="assets/flash.jpg" alt="SOIC‑8 flash chip">
+                <p class="blog-image-caption">SOIC‑8 SPI NOR flash (EN25Q16) used for bootloader, RTOS image and configs.</p>
+                
+                <p>The flash is an <strong>EN25Q16</strong> SPI NOR. I desoldered it to obtain a full dump using an XGECU T56 programmer.</p>
+                
+                <h2>UART</h2>
+                <img class="blog-image" src="assets/uart.jpg" alt="UART header">
+                <p class="blog-image-caption">Unlabeled 4‑pin header verified as UART with a multimeter.</p>
+                
+                <p>UART exposes a restricted TP‑Link shell (not Linux). After connecting during boot, a password prompt appears—the default on this unit was <code>admin</code>.</p>
+                
+                <div class="details">
+                    <summary>Click to view command menus</summary>
+                    <pre><code>Copyright (c) 2001 - 2021 TP-Link Corporation Limited.
+TP-LINK> ?
+Valid commands are:
+sys             exit            ether           wan
+... (menus truncated for brevity) ...</code></pre>
+                </div>
+                
+                <h2>Memory Dumping & Firmware RE</h2>
+                <p>The dump revealed two key LZMA blobs: <strong>24C33</strong> (early UART/bring‑up strings) and <strong>CA633</strong> (the bulk of code). Decompressing the latter exposes clear signs of <strong>ThreadX RTOS</strong> and vendor modules.</p>
+                
+                <div class="details">
+                    <summary>Binwalk highlights (firmware.bin)</summary>
+                    <pre><code>DECIMAL       HEXADECIMAL     DESCRIPTION
+...
+150579        0x24C33         LZMA compressed data
+...
+828979        0xCA633         LZMA compressed data (unpacked ~2.7 MB)
+...</code></pre>
+                </div>
+                
+                <div class="details">
+                    <summary>Binwalk highlights (CA633)</summary>
+                    <pre><code>DECIMAL       HEXADECIMAL     DESCRIPTION
+...
+2731172       0x29ACA4        ThreadX MIPS32_34Kx / Green Hills G5.4.5.0
+...</code></pre>
+                </div>
+                
+                <h2>Vulnerabilities (Initial Triage)</h2>
+                <p>Port scans revealed <strong>telnet</strong> open; the restricted shell password was weak (<code>admin</code>). While testing the web UI with nuclei templates, a <strong>crash</strong> was reproducible via a crafted request to <code>/Forms/Login_secuirty_1</code> with an oversized key.</p>
+                
+                <h2>Crash Investigation</h2>
+                <p>Sending a GET request with a key length of roughly <code>35–102</code> bytes consistently triggers a TLB refill exception. From the UART crash log, the important registers are <strong>EPC</strong> (typically <code>0x800C98B7</code>), <strong>RA</strong>, and <strong>BVA</strong>—the latter is influenced by user input, with an effective <code>+0xA4</code> offset applied before dereference.</p>
+                
+                <h2>Reversing Findings (HTTP Task)</h2>
+                <p>I aligned the decompressed <code>CA633</code> with a script that sweeps candidate base addresses and scores pointer→string hits to infer the correct load base for MIPS32 BE. With that, Ghidra navigation around <code>EPC=0x800C98B7</code> points to a bytecode‑style HTML/XML expander routine invoked by the HTTP task.</p>
+                
+                <div class="details">
+                    <summary>Base‑address guesser (full script)</summary>
+                    <a class="download-link" href="scripts/base-address-guesser.py" target="_blank">Download base-address-guesser.py</a>
+                </div>
+                
+                <div class="details">
+                    <summary>Function Call Flow (vulnerableFUNC)</summary>
+                    <a class="download-link" href="scripts/vulnerableFUNC-callflow.png" target="_blank">View vulnerableFUNC call flow</a>
+                </div>
+                
+                <div class="details">
+                    <summary>Decompiled vulnerableFUNC (excerpt)</summary>
+                    <pre><code>void vulnerableFUNC(void *param_1, int param_2) {
+  uVar1 = (*(code *)*DAT_800c9b6c)(iVar6);
+  iVar6 = param_2 + 2;
+  if (bVar2 == 0xfb) { /* ... */ }
+  uVar3 = *(undefined4*)(*(int*)(param_1+0x4114) + (uVar1 + (0xff - (uint)bVar2)*0x100)*4);
+  if (*(char*)(param_1+0x4118) != ' ') { /* recurse */ }
+  // deref into phrase table → TLB refill if index goes OOB
+}</code></pre>
+                </div>
+                
+                <p class="mt-4">The structure at <code>param_1 + 0x4114</code> is a <em>phrase/string table</em> (resources for HTML/XML expansion), not a function‑pointer table. That strongly suggests the crash is an <strong>out‑of‑range table index</strong> rather than a direct PC control primitive.</p>
+                
+                <h2>Exploit Development</h2>
+                <p>A reliable DoS PoC is trivial (looping requests). Achieving RCE would require steering execution toward writable/controlled memory via secondary bugs or gadgetable dispatch — which does <em>not</em> appear to be exposed by the phrase‑table dereference itself.</p>
+                <p class="mt-3">Work is ongoing; the issue has been reported to TP‑Link. A CVE is expected once triage is completed on their side.</p>
+                
+                <h2>Notes & Credits</h2>
+                <ul>
+                    <li>Hardware teardown, dumping and reversing performed on a personal device.</li>
+                    <li>Thanks to the ThreadX and MIPS RE communities for prior art and tooling.</li>
+                </ul>
+                <p class="text-sm text-zinc-400 mt-4">Assets live under <code>/assets</code> and downloadable references under <code>/scripts</code>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Security Researcher. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
